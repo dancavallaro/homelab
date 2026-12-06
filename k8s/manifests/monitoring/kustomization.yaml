@@ -15,7 +15,7 @@ resources:
 configMapGenerator:
   - name: loki-conf
     files:
-      - config.yaml=conf/loki/config.yaml
+      - conf/loki/config.yaml
   - name: alloy-conf
     files:
       - conf/alloy/common.alloy
