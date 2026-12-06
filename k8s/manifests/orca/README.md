@@ -22,6 +22,25 @@ Headless [Orca](https://www.onorca.dev/docs/remote-servers) for the laptop and p
 - The App's private key lives in KMS. For each GitHub token, `github-app-token` fetches a Defakto JWT
   SVID, assumes an AWS role with it, signs the App JWT with `kms:Sign`, and exchanges that.
 
+## Archiving worktrees
+
+`orca-archive` sets a worktree aside without losing its work, and brings it back later. Run it from
+an Orca terminal outside the worktree, with its Claude sessions exited.
+
+```shell
+orca-archive save --note "waiting on the NAS upgrade" dns-gateway-2
+orca-archive list
+orca-archive show dns-gateway-2        # the newest archive of that worktree
+orca-archive restore dns-gateway-2     # then: claude --resume
+```
+
+`save` commits the uncommitted and untracked changes to `refs/archive/<id>`, leaving the branch
+alone. It moves the worktree's Claude Code sessions into `~/worktree-archive/<id>/`, records its
+Orca comment, status and links, and removes the worktree. Gitignored files aren't saved; `save`
+lists them. Archives stay on the `orca-home` volume, which Volsync backs up, and aren't pushed,
+because the repo is public. `restore` recreates the worktree at the same path on the same branch,
+so `claude --resume` finds the sessions again.
+
 ## Build and push
 
 `VERSION` must match the image tag in `orca.yaml`. To upgrade Orca, change its version and checksum in
