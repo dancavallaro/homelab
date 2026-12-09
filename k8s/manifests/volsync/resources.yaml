@@ -155,6 +155,11 @@ spec:
                 yearly: 4
               copyMethod: '{{lookup(`{"synology-iscsi": "Clone", "synology-iscsi-retain": "Clone"}`, request.object.spec.storageClassName) || `"Direct"`}}'
               cacheCapacity: "5Gi"
+              # A killed mover leaves its restic lock behind, and every later
+              # forget/prune fails on it. Setting this annotation on the PVC to a
+              # new value makes the next sync run `restic unlock` first, which
+              # clears locks older than 30 minutes. Empty means no unlock.
+              unlock: "{{request.object.metadata.annotations.\"cloud.dancav.io/volsync-unlock\" || ''}}"
     - name: escalate-mover-privileges
       match:
         any:
