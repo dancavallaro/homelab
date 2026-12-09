@@ -12,6 +12,7 @@ metadata:
   namespace: rustfs
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false
+    cloud.dancav.io/volsync-unlock: "2026-12-09"
 spec:
   accessModes: [ReadWriteOnce]
   storageClassName: synology-iscsi-retain
