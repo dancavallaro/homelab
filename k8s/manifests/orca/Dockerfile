@@ -58,6 +58,7 @@ COPY entrypoint.sh /usr/local/bin/orca-entrypoint
 COPY github-app-token.sh /usr/local/bin/github-app-token
 COPY git-credential-github-app.sh /usr/local/bin/git-credential-github-app
 COPY gh-wrapper.sh /usr/local/bin/gh
+COPY orca-archive.sh /usr/local/bin/orca-archive
 
 USER orca
 ENV HOME=/home/orca \
