@@ -20,7 +20,8 @@ Headless [Orca](https://www.onorca.dev/docs/remote-servers) for the laptop and p
   ServiceAccount (`talos.yaml`). Its client certificate lasts 6 hours and can't be revoked, so
   deleting `orca-talos`, or removing `orca` from `cp.patch.yaml`, cuts access within 6 hours.
 - The App's private key lives in KMS. For each GitHub token, `github-app-token` fetches a Defakto JWT
-  SVID, assumes an AWS role with it, signs the App JWT with `kms:Sign`, and exchanges that.
+  SVID, assumes an AWS role with it, signs the App JWT with `kms:Sign`, and exchanges that. It
+  caches the hour-long token in `/tmp/orca-github-app` until 5 minutes before it expires.
 
 ## Build and push
 
