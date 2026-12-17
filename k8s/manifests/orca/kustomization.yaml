@@ -8,9 +8,12 @@ resources:
   - talos.yaml
   - alerts.yaml
 configMapGenerator:
+  # Mounted at /etc/claude-code, where Claude Code reads managed instructions and settings.
   - name: orca-session-instructions
     files:
       - CLAUDE.md=session-instructions.md
+      # Keeps transcripts of removed worktrees, which Claude Code deletes after 30 days by default.
+      - managed-settings.json
     options:
       # A hashed name would replace the pod, and end its agents, on every edit.
       disableNameSuffixHash: true
