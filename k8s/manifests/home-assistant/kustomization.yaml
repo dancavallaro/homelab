@@ -10,5 +10,3 @@ configMapGenerator:
   - name: hass-config
     files:
       - conf/configuration.yaml
-    options:
-      disableNameSuffixHash: true
