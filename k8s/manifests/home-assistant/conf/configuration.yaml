@@ -16,12 +16,6 @@ prometheus:
       - "sensor.alpstuga_*"
       - "sensor.athom_plug_*"
 
-http:
-  use_x_forwarded_for: true
-  trusted_proxies:
-    - 10.244.0.0/16
-    - 10.11.0.0/24
-
 homekit:
   - name: HA Bridge
     # HA's default route is the pod network; advertise the homenet address instead.
