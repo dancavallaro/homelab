@@ -70,7 +70,7 @@ spec:
               name: hass-config
       containers:
         - name: hass
-          image: homeassistant/home-assistant:2026.6.4
+          image: homeassistant/home-assistant:2026.12.3
           securityContext:
             capabilities:
               add:
